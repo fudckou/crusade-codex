@@ -1,0 +1,45 @@
+// 图鉴数据：每个条目 id 唯一；美术文件位于 assets/。数值为可调整的设计草案。
+const DATA={
+units:[
+{id:'knight',name:'穿阵骑士',faction:'王国',role:'突击',hp:10,atk:4,range:1,skill:'穿阵突袭',desc:'花费 1 AP，越过正交相邻的一名敌人，落在其身后的空地，对其造成一次基础攻击伤害。可在有 AP 时重复使用。',note:'技能位移不受移动装备替换。击杀可触发死神的契约。',relic:'contract',move:'horseshoe',lore:'红披风所指之处，便是军阵的裂隙。'},
+{id:'banner',name:'军旗卫士',faction:'王国',role:'支援',hp:12,atk:2,range:1,skill:'不落之旗',desc:'正交相邻友军受到的第一次直接伤害减少 1 点，每名友军每轮一次。',note:'光环不消耗 AP，不视为攻击。',relic:'badge',move:'wheel',lore:'只要旗帜仍在，军团就不会溃散。'},
+{id:'skeleton',name:'骸骨士兵',faction:'亡灵',role:'前排',hp:9,atk:3,range:1,skill:'散骨重聚',desc:'每场战斗首次受到致命伤害时保留 1 HP；若落点仍合法则留在原地。',note:'未真正死亡时不触发击杀类圣物。',relic:'chalice',move:'shoes',lore:'亡者不知疲惫，只记得最后一道军令。'},
+{id:'archer',name:'骸骨弓手',faction:'亡灵',role:'远程',hp:6,atk:3,range:3,skill:'守望射击',desc:'本回合未移动时，第一次主动攻击伤害 +1；仅能攻击正交直线上无遮挡的敌人。',note:'普通移动和技能位移都取消守望。',relic:'candle',move:'feather',lore:'弓弦颤动之前，墓地寂静无声。'},
+{id:'scarecrow',name:'稻草哨兵',faction:'异类',role:'控场',hp:7,atk:2,range:1,skill:'惊惧稻阵',desc:'花费 1 AP 在相邻空格放置一个诱饵，持续一轮；敌人首次进入诱饵相邻格时，本次行动结束。',note:'诱饵不是棋子，不可用作跳跃踏板，也不触发击杀。',relic:'censer',move:'hook',lore:'没有人记得是谁给它缝上了眼睛。'},
+{id:'nun',name:'修女祭司',faction:'王国',role:'支援',hp:7,atk:2,range:1,skill:'晨祷',desc:'花费 1 AP，选择距离 2 格内的一名友军，回复 3 HP 并清除一项负面状态。',note:'治疗不是攻击，不触发攻击圣物。',relic:'scepter',move:'feather',lore:'她随军远行，只为让更多人归来。'},
+{id:'bulwark',name:'壁垒十字军',faction:'王国',role:'前排',hp:14,atk:3,range:1,skill:'盾墙反击',desc:'每轮首次受到正交相邻敌人的主动攻击后，若存活，对其反击 2 点伤害。',note:'反击属于被动伤害，不触发攻击圣物，防止连锁。',relic:'badge',move:'shoes',lore:'铁盾之后，是同伴们唯一的安宁。'},
+{id:'monk',name:'墓园苦修士',faction:'亡灵',role:'控场',hp:8,atk:3,range:1,skill:'血祭',desc:'花费 1 AP 与 2 HP，给下一次主动攻击附加 3 点伤害。不能使自身死亡，效果不可叠加。',note:'血祭不是攻击；强化后的攻击照常触发圣物。',relic:'chalice',move:'antler',lore:'痛楚是他唯一记得的祷词。'}],
+relics:[
+{id:'hourglass',name:'时间沙漏',tag:'行动',rarity:'史诗',desc:'每轮第一次主动攻击结算后返还 1 AP，无论是否击杀。',note:'每轮仅一次；不撤销伤害。'},
+{id:'contract',name:'死神的契约',tag:'行动',rarity:'史诗',desc:'主动攻击直接击杀敌方真实棋子时，返还 1 AP。',note:'每次行动最多返还一次；不限制连续击杀次数。'},
+{id:'badge',name:'圣骑士徽章',tag:'防护',rarity:'稀有',desc:'主动攻击造成伤害后获得 2 点护盾，持续至下轮开始。',note:'护盾取较大值，不叠加。'},
+{id:'scepter',name:'殿堂权杖',tag:'输出',rarity:'史诗',desc:'主动攻击命中后，目标正交相邻的其他敌人各受到 1 点附加伤害。',note:'附加伤害不再次触发圣物。'},
+{id:'chalice',name:'战地圣杯',tag:'续航',rarity:'稀有',desc:'主动攻击造成伤害后，回复实际直接伤害的 50% HP（向上取整）。',note:'不超过生命上限；过量伤害不计入吸血。'},
+{id:'chain',name:'苦修锁链',tag:'控制',rarity:'稀有',desc:'主动攻击命中后，令存活目标下一次普通移动多消耗 1 AP。',note:'不叠加，不影响固有技能位移。'},
+{id:'candle',name:'赎罪烛台',tag:'输出',rarity:'稀有',desc:'主动攻击命中后，目标下一轮开始时受到 2 点灼烧伤害。',note:'重复命中刷新，不叠加；灼烧不触发击杀返还。'},
+{id:'censer',name:'遗骨香炉',tag:'控制',rarity:'稀有',desc:'主动攻击命中后，目标下一次主动攻击伤害减少 1 点。',note:'最低伤害为 1；不叠加。'}],
+moves:[
+{id:'none',name:'未装备',tag:'基础',desc:'仅能向上下左右移动一格。',note:'不跨越棋子或障碍。'},
+{id:'shoes',name:'破旧草鞋',tag:'直线',desc:'沿正交直线移动 1–2 格。',note:'路径与落点均需畅通。'},
+{id:'horseshoe',name:'生锈马蹄铁',tag:'跳跃',desc:'马走日：横 2 纵 1 或横 1 纵 2。',note:'可越过棋子，不越过棋盘边界；不设蹩马腿。'},
+{id:'wheel',name:'破损车轮',tag:'直线',desc:'车走直线：沿正交方向移动任意距离。',note:'遇棋子、障碍或不可通行地形即停止。'},
+{id:'oar',name:'残破船桨',tag:'地形',desc:'正交一格，或沿正交直线经过连续水域移动至任意水格或彼岸。',note:'陆地起步时可进入相邻水域，不能穿越棋子。'},
+{id:'feather',name:'裂纹圣羽',tag:'直线',desc:'国际象棋象：沿四个对角方向移动任意距离。',note:'不能穿过路径中的棋子或障碍。'},
+{id:'hook',name:'逃兵绳钩',tag:'跳跃',desc:'保留十字一格，并可越过正交相邻的一枚棋子，落在后方一格。',note:'不造成伤害；不能以地形障碍作为踏板。'},
+{id:'antler',name:'断裂鹿角',tag:'跳跃',desc:'象走田：向四个对角方向恰好跃进两格。',note:'中间斜格被棋子或障碍占据时不可移动（塞象眼）。'},
+{id:'sign',name:'风蚀路标',tag:'地形',desc:'保留十字一格；从道路出发时可沿连续道路直线移动至多三格。',note:'不能穿过棋子或障碍。'}],
+terrain:[
+{id:'grass',name:'草地',tag:'可通行',desc:'默认地块，无额外效果。'},
+{id:'road',name:'石板道路',tag:'可通行',desc:'与风蚀路标联动，可沿道路长距离移动。'},
+{id:'flowers',name:'野花丛',tag:'装饰',desc:'可通行，无额外战斗效果。'},
+{id:'rocks',name:'碎石堆',tag:'掩体',desc:'可通行，受到远程直接伤害时减少 1 点。'},
+{id:'water',name:'浅水',tag:'水域',desc:'普通移动不可进入；残破船桨允许进入与渡水。'},
+{id:'tree',name:'古树',tag:'阻挡',desc:'不可占据，阻挡直线移动和视线。'},
+{id:'dead-tree',name:'枯树',tag:'阻挡',desc:'不可占据，阻挡直线移动和视线。'},
+{id:'grave',name:'墓碑',tag:'阻挡',desc:'不可占据，阻挡直线移动和视线。'},
+{id:'arch',name:'残破拱门',tag:'阻挡',desc:'不可占据，阻挡直线移动和视线。'},
+{id:'shrine',name:'破碎神龛',tag:'交互',desc:'可占据，首次停留时回复 1 HP；每场每棋子一次。'},
+{id:'barricade',name:'木制拒马',tag:'阻挡',desc:'不可占据，阻挡直线移动和视线。'},
+{id:'base',name:'空石座',tag:'装饰',desc:'召唤位置或空槽的美术占位，不作为棋子。'}],
+builds:[{name:'穿阵连杀流',unit:'knight',relic:'contract',move:'horseshoe',desc:'先用马蹄铁寻找切入点，再用穿阵突袭击杀低血敌人并返还 AP。'},{name:'坚守阵线流',unit:'bulwark',relic:'badge',move:'shoes',desc:'以护盾抵御直接伤害，借短距离直线位移稳住阵线。'},{name:'远程灼烧流',unit:'archer',relic:'candle',move:'feather',desc:'利用对角长距离调整射击位置，用灼烧逼迫对手走位。'},{name:'血祭续航流',unit:'monk',relic:'chalice',move:'antler',desc:'以生命换取下一击爆发，吸血弥补血祭损耗。'}]
+};
